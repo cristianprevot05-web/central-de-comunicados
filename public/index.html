@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Central de comunicados · Netflex</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0F2351">
+  <link rel="icon" href="/marca/simbolo-marinho.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/marca/icone-apple-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@300;400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body class="carregando">
+  <!-- Falta configurar o Supabase -->
+  <section class="configurar" id="configurar" hidden aria-labelledby="configurarTitulo">
+    <div class="configurar-cartao">
+      <img src="/marca/logo-marinho.svg" alt="Netflex" class="configurar-logo">
+      <h1 id="configurarTitulo">Falta ligar o banco de dados</h1>
+      <p>A Central guarda posts, agenda, equipe e registro de atividades no Supabase. Faltam estas variáveis no arquivo <code>.env</code> do servidor:</p>
+      <ul class="configurar-lista" id="configurarFaltando"></ul>
+      <p>O passo a passo está no <strong>README.md</strong>, na seção “Ligar o Supabase”. Depois de preencher, reinicie o servidor e recarregue esta página.</p>
+    </div>
+  </section>
+
+  <!-- Aplicativo -->
+  <div class="app" id="app" hidden>
+    <aside class="lateral" id="lateral" aria-label="Menu principal" data-aberta="false">
+      <div class="lateral-topo">
+        <a href="#inicio" class="lateral-marca" aria-label="Netflex: ir para o Início">
+          <img class="lateral-simbolo" src="/marca/simbolo-marinho.svg" alt="">
+          <img class="lateral-logo" src="/marca/logo-marinho.svg" alt="">
+        </a>
+      </div>
+
+      <div class="lateral-grupo" role="group" aria-label="Criar">
+        <a href="#criar" class="lateral-item lateral-item-destaque" data-rota="criar"><span class="lateral-item-icone" data-icone="criar"></span><span class="lateral-texto">Novo comunicado</span></a>
+        <a href="#artes" class="lateral-item lateral-item-chip" data-rota="artes"><span class="lateral-item-icone" data-icone="arte"></span><span class="lateral-texto">Subir arte</span></a>
+        <a href="#ia" class="lateral-item lateral-item-chip" data-rota="ia" data-so-ia hidden><span class="lateral-item-icone" data-icone="ia"></span><span class="lateral-texto">Assistente IA</span></a>
+      </div>
+
+      <hr class="lateral-divisor">
+
+      <nav class="lateral-grupo" aria-label="Páginas">
+        <a href="#inicio" class="lateral-item" data-rota="inicio"><span class="lateral-item-icone" data-icone="inicio"></span><span class="lateral-texto">Início</span><span class="lateral-contador" data-contador="pendencias" hidden></span></a>
+        <a href="#agenda" class="lateral-item" data-rota="agenda"><span class="lateral-item-icone" data-icone="agenda"></span><span class="lateral-texto">Agenda</span><span class="lateral-contador" data-contador="agenda" hidden></span></a>
+        <p class="lateral-secao" data-so-admin><span class="lateral-texto">Gestão</span></p>
+        <a href="#atividade" class="lateral-item" data-rota="atividade" data-so-admin><span class="lateral-item-icone" data-icone="atividade"></span><span class="lateral-texto">Atividade</span></a>
+        <a href="#equipe" class="lateral-item" data-rota="equipe" data-so-admin><span class="lateral-item-icone" data-icone="equipe"></span><span class="lateral-texto">Equipe</span></a>
+        <a href="#configuracoes" class="lateral-item" data-rota="configuracoes"><span class="lateral-item-icone" data-icone="configuracoes"></span><span class="lateral-texto">Configurações</span></a>
+      </nav>
+
+      <div class="lateral-rodape">
+        <a href="#configuracoes" class="lateral-item lateral-instagram" id="lateralInstagram" data-estado="carregando">
+          <span class="lateral-item-icone"><span class="lateral-instagram-ponto" aria-hidden="true"></span></span>
+          <span class="lateral-texto" id="lateralInstagramTexto">Verificando Instagram…</span>
+        </a>
+        <a href="#conta" class="lateral-item lateral-perfil" data-rota="conta">
+          <span class="lateral-item-icone"><span class="lateral-avatar" id="usuarioIniciais" aria-hidden="true"></span></span>
+          <span class="lateral-texto lateral-perfil-texto"><strong id="usuarioNome"></strong><span id="usuarioPapel"></span></span>
+        </a>
+        <div class="lateral-acoes">
+          <button type="button" class="lateral-acao" id="recolherMenu" aria-pressed="false" aria-label="Manter o menu aberto" title="Manter o menu aberto"></button>
+          <button type="button" class="lateral-acao" id="sair" aria-label="Sair" title="Sair"><span data-icone="sair"></span></button>
+        </div>
+      </div>
+    </aside>
+    <div class="lateral-fundo" id="lateralFundo" hidden></div>
+
+    <header class="barra-movel">
+      <button type="button" class="barra-movel-menu" id="abrirMenu" aria-label="Abrir menu" aria-controls="lateral" aria-expanded="false"></button>
+      <img src="/marca/logo-marinho.svg" alt="Netflex" class="barra-movel-logo">
+    </header>
+
+    <main class="principal" id="principal">
+      <!-- Início -->
+      <section class="pagina" data-pagina="inicio" hidden aria-labelledby="inicioTitulo">
+        <div class="pagina-conteudo" id="paginaInicio"></div>
+      </section>
+
+      <!-- Criar comunicado -->
+      <section class="pagina" data-pagina="criar" hidden>
+        <div class="area">
+          <form class="editor" id="editor" tabindex="-1" autocomplete="off">
+            <div class="editor-cabeca">
+              <h1 id="criarTitulo">Novo comunicado</h1>
+              <button type="button" class="link" id="limpar">Começar do zero</button>
+            </div>
+            <p class="faixa-aviso" id="criarFaixa" hidden></p>
+
+            <div class="campo" role="group" aria-labelledby="rotuloAssunto">
+              <span class="rotulo" id="rotuloAssunto">Assunto</span>
+              <div class="segmentado segmentado-largo" id="assuntos"></div>
+            </div>
+
+            <div class="campo" role="group" aria-labelledby="rotuloTipo">
+              <span class="rotulo" id="rotuloTipo">Tipo</span>
+              <div class="tipos" id="tipos"></div>
+            </div>
+
+            <div class="campo">
+              <label class="rotulo" for="titulo">Título</label>
+              <input id="titulo" maxlength="80">
+            </div>
+
+            <div class="campo">
+              <div class="campo-cabeca">
+                <label class="rotulo" for="descricao" id="rotuloDescricao">O que aconteceu</label>
+                <button type="button" class="botao-ferramenta" id="negrito" aria-describedby="dicaNegrito">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h6a3.5 3.5 0 0 1 0 7H7zM7 12h7a3.5 3.5 0 0 1 0 7H7z"/></svg>
+                  Negrito
+                </button>
+              </div>
+              <textarea id="descricao" rows="5" maxlength="600"></textarea>
+              <p class="dica">
+                <span id="dicaNegrito">Selecione um trecho e toque em Negrito para destacar, como no comunicado oficial.</span>
+                <span class="contador" id="descricaoConta"></span>
+              </p>
+            </div>
+
+            <div class="campo" id="campoLista">
+              <label class="rotulo" for="listaEntrada" id="rotuloLista">Regiões afetadas</label>
+              <div class="fichas" id="fichas">
+                <ul class="fichas-lista" id="listaItens"></ul>
+                <input id="listaEntrada" enterkeyhint="done">
+              </div>
+              <div class="sugestoes" id="sugestoes" hidden></div>
+              <p class="dica"><span id="dicaLista"></span></p>
+            </div>
+
+            <div class="campo-linha">
+              <div class="campo">
+                <label class="rotulo" for="data" id="rotuloData">Data</label>
+                <input type="date" id="data">
+              </div>
+              <div class="campo" id="campoHora1">
+                <label class="rotulo" for="hora1" id="rotuloHora1">Início</label>
+                <input type="time" id="hora1">
+              </div>
+              <div class="campo" id="campoHora2">
+                <label class="rotulo" for="hora2" id="rotuloHora2">Previsão</label>
+                <input type="time" id="hora2">
+              </div>
+            </div>
+
+            <div class="campo">
+              <label class="rotulo" for="fechamento">Mensagem final</label>
+              <input id="fechamento" maxlength="90">
+            </div>
+
+            <section class="visual" aria-labelledby="visualTitulo">
+              <div class="visual-cabeca">
+                <h2 id="visualTitulo">Como vai ficar</h2>
+                <button type="button" class="link" id="abrirAssistenteVisual">Rever os padrões</button>
+              </div>
+              <div class="visual-padrao">
+                <p id="visualPadraoTexto"></p>
+                <div class="visual-padrao-acoes" id="visualPadraoAcoes" hidden>
+                  <button type="button" class="link" id="voltarPadrao">Voltar ao padrão</button>
+                  <button type="button" class="botao botao-secundario botao-pequeno" id="salvarPadrao">Salvar como padrão</button>
+                </div>
+              </div>
+              <div class="seletor" id="visual"></div>
+            </section>
+          </form>
+
+          <section class="previa" aria-label="Prévia do post">
+            <div class="previa-rolavel">
+              <article class="post" id="post">
+                <header class="post-cabeca">
+                  <span class="post-avatar"><img src="/marca/simbolo-branco.svg" alt=""></span>
+                  <span class="post-perfil" data-perfil-instagram>provedornetflex</span>
+                  <span class="post-selo">Prévia</span>
+                </header>
+                <div class="post-tela">
+                  <span class="tela-moldura"><canvas id="tela" width="1080" height="1920" role="img" aria-label="Prévia da imagem do comunicado"></canvas><span class="tela-zona tela-zona-topo" aria-hidden="true"></span><span class="tela-zona tela-zona-base" aria-hidden="true"></span></span>
+                </div>
+              </article>
+              <p class="aviso-corte" id="avisoCorte" role="status" hidden>
+                Parte do texto não coube na imagem e foi cortada com “…”. Encurte o texto ou a lista. A legenda continua com o texto completo.
+              </p>
+
+              <div class="campo">
+                <div class="legenda-cabeca">
+                  <label class="rotulo" for="legenda">Legenda</label>
+                  <button type="button" class="link" id="refazerLegenda" hidden>Gerar de novo</button>
+                </div>
+                <textarea id="legenda" rows="7" maxlength="2200"></textarea>
+                <p class="dica">
+                  <span id="dicaLegenda"></span>
+                  <span class="contador" id="legendaConta"></span>
+                </p>
+              </div>
+            </div>
+
+            <div class="publicacao" id="publicacaoCriar"></div>
+          </section>
+        </div>
+      </section>
+
+      <!-- Subir arte pronta -->
+      <section class="pagina" data-pagina="artes" hidden>
+        <div class="area">
+          <form class="editor" id="formArte" autocomplete="off">
+            <div class="editor-cabeca">
+              <h1 id="arteTitulo">Subir arte</h1>
+              <button type="button" class="link" id="arteLimpar">Começar de novo</button>
+            </div>
+            <p class="faixa-aviso" id="arteFaixa" hidden></p>
+
+            <div class="campo">
+              <label class="rotulo" for="arteNome">Nome do post</label>
+              <input id="arteNome" maxlength="80" placeholder="Ex.: Promoção de setembro">
+              <p class="dica"><span>Só para a equipe achar o post na agenda. Não aparece no Instagram.</span></p>
+            </div>
+
+            <section class="bloco-ia" aria-labelledby="arteIaTitulo">
+              <div class="bloco-ia-cabeca">
+                <span class="rotulo" id="arteIaTitulo">Gerar arte com IA</span>
+                <span class="selo-ia">IA</span>
+              </div>
+              <p class="dica"><span>Descreva a cena e a IA monta a arte em 3D com a raposa da Netflex, no formato escolhido abaixo. Sem texto na imagem — preço e chamada entram à parte, para a IA não inventar nada.</span></p>
+              <div class="bloco-ia-campo">
+                <input type="text" id="arteDescricaoImagem" placeholder="Ex.: a raposa jogando videogame no sofá, conexão rápida" maxlength="200" aria-describedby="arteRestantes">
+                <button type="button" class="botao botao-principal" id="arteGerarImagem">Gerar arte</button>
+              </div>
+              <p class="dica ia-restantes" id="arteRestantes" hidden></p>
+
+              <details class="chat-ia">
+                <summary>Ou converse com a IA (dúvidas sobre o post, legenda, formato…)</summary>
+                <div class="chat-ia-corpo">
+                  <ol class="chat-ia-mensagens" id="arteChatMensagens" aria-live="polite"></ol>
+                  <!-- não é <form>: a página "Subir arte" inteira já é um <form>, e formulários não podem se aninhar -->
+                  <div class="chat-ia-form" id="arteChatForm">
+                    <label class="visualmente-oculto" for="arteChatEntrada">Sua mensagem</label>
+                    <textarea id="arteChatEntrada" rows="1" placeholder="Pergunte algo sobre este post…" maxlength="500"></textarea>
+                    <button type="button" class="chat-ia-enviar" aria-label="Enviar mensagem" disabled>
+                      <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5"/><path d="m6 11 6-6 6 6"/></svg>
+                    </button>
+                  </div>
+                </div>
+              </details>
+            </section>
+
+            <div class="campo">
+              <span class="rotulo" id="arteImagensRotulo">Ou envie uma arte pronta</span>
+              <label class="soltar" id="arteSoltar" for="arteArquivos">
+                <span class="soltar-icone" data-icone="enviar"></span>
+                <span class="soltar-titulo">Arraste as artes aqui ou clique para escolher</span>
+                <span class="soltar-texto">JPG, PNG ou WebP, até 10 imagens. Com mais de uma no feed, vira carrossel; nos Stories, cada imagem vira um Story.</span>
+              </label>
+              <input type="file" id="arteArquivos" accept="image/jpeg,image/png,image/webp" multiple class="visualmente-oculto" aria-labelledby="arteImagensRotulo">
+              <ol class="arte-lista" id="arteLista" aria-label="Imagens na ordem em que vão aparecer"></ol>
+            </div>
+
+            <div class="campo" role="group" aria-labelledby="rotuloArteFormato">
+              <span class="rotulo" id="rotuloArteFormato">Formato</span>
+              <div class="segmentado" id="arteFormato"></div>
+            </div>
+
+            <div class="campo" role="group" aria-labelledby="rotuloArteAjuste">
+              <span class="rotulo" id="rotuloArteAjuste">Se a arte não tiver o tamanho certo</span>
+              <div class="segmentado" id="arteAjuste"></div>
+              <div class="arte-fundos" id="arteFundos" hidden></div>
+            </div>
+
+            <div class="campo" id="arteCampoLegenda">
+              <label class="rotulo" for="arteLegenda">Legenda</label>
+              <div class="legenda-ia">
+                <input type="text" id="arteDescricaoIA" placeholder="Em poucas palavras, o que essa arte anuncia?" maxlength="200">
+                <button type="button" class="botao botao-secundario botao-pequeno" id="arteGerarLegenda">Gerar com IA</button>
+              </div>
+              <textarea id="arteLegenda" rows="7" maxlength="2200" placeholder="Escreva como a Netflex fala: próxima, com emoji pontual e chamada no fim."></textarea>
+              <p class="dica"><span id="arteDicaLegenda">Aparece embaixo do post no feed. A IA só sugere um rascunho — revise antes de publicar.</span><span class="contador" id="arteLegendaConta"></span></p>
+            </div>
+          </form>
+
+          <section class="previa" aria-label="Prévia da arte">
+            <div class="previa-rolavel">
+              <article class="post" id="artePost">
+                <header class="post-cabeca">
+                  <span class="post-avatar"><img src="/marca/simbolo-branco.svg" alt=""></span>
+                  <span class="post-perfil" data-perfil-instagram>provedornetflex</span>
+                  <span class="post-selo" id="arteContagem">Prévia</span>
+                </header>
+                <div class="post-tela">
+                  <span class="tela-moldura"><canvas id="arteTela" width="1080" height="1350" role="img" aria-label="Prévia da arte no formato escolhido"></canvas><span class="tela-zona tela-zona-topo" aria-hidden="true"></span><span class="tela-zona tela-zona-base" aria-hidden="true"></span></span>
+                </div>
+                <div class="arte-pontos" id="artePontos" hidden></div>
+              </article>
+            </div>
+            <div class="publicacao" id="publicacaoArte"></div>
+          </section>
+        </div>
+      </section>
+
+      <!-- Agenda -->
+      <section class="pagina" data-pagina="agenda" hidden>
+        <div class="pagina-conteudo pagina-larga" id="paginaAgenda"></div>
+      </section>
+
+      <!-- Atividade -->
+      <section class="pagina" data-pagina="atividade" hidden>
+        <div class="pagina-conteudo" id="paginaAtividade"></div>
+      </section>
+
+      <!-- Equipe -->
+      <section class="pagina" data-pagina="equipe" hidden>
+        <div class="pagina-conteudo" id="paginaEquipe"></div>
+      </section>
+
+      <!-- Configurações -->
+      <section class="pagina" data-pagina="configuracoes" hidden>
+        <div class="pagina-conteudo" id="paginaConfiguracoes"></div>
+      </section>
+
+      <!-- Minha conta -->
+      <section class="pagina" data-pagina="conta" hidden>
+        <div class="pagina-conteudo pagina-estreita" id="paginaConta"></div>
+      </section>
+
+      <!-- Postar Story com link pelo celular -->
+      <section class="pagina" data-pagina="celular" hidden>
+        <div class="pagina-conteudo pagina-estreita" id="paginaCelular"></div>
+      </section>
+
+      <!-- Assistente IA -->
+      <section class="pagina" data-pagina="ia" hidden>
+        <div class="pagina-conteudo pagina-estreita" id="paginaIA"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Detalhes de um post (agenda) -->
+  <dialog class="dialogo dialogo-post" id="dialogoPost" aria-labelledby="dialogoPostTitulo">
+    <div class="dialogo-post-conteudo" id="dialogoPostConteudo"></div>
+  </dialog>
+
+  <!-- Revisar antes de aprovar / publicar -->
+  <dialog class="dialogo dialogo-aprovar" id="confirmar" aria-labelledby="confirmarTitulo">
+    <form method="dialog">
+      <h2 id="confirmarTitulo">Revise antes de publicar</h2>
+      <div class="aprovar">
+        <div class="aprovar-imagem" id="aprovarImagem"></div>
+        <div class="aprovar-info">
+          <p class="aprovar-destino"><span class="rotulo">Vai para</span><strong id="aprovarDestino"></strong></p>
+          <p class="aprovar-destino"><span class="rotulo">Quando</span><strong id="aprovarQuando"></strong></p>
+          <div class="aprovar-legenda">
+            <span class="rotulo">Legenda</span>
+            <p id="aprovarLegenda"></p>
+          </div>
+          <div class="aprovar-checagem" role="group" aria-labelledby="rotuloChecagem">
+            <span class="rotulo" id="rotuloChecagem">Confira antes de aprovar</span>
+            <label class="checagem"><input type="checkbox"><span>O texto está certo, sem erros de digitação.</span></label>
+            <label class="checagem"><input type="checkbox"><span id="aprovarChecagemDados">As informações do post estão certas.</span></label>
+          </div>
+          <p class="dica"><span>Depois de publicado, só dá para apagar pelo app do Instagram.</span></p>
+        </div>
+      </div>
+      <div class="dialogo-acoes">
+        <button value="cancelar" class="botao botao-secundario" formnovalidate>Voltar</button>
+        <button value="publicar" class="botao botao-principal" id="aprovarBotao" disabled>Aprovar e publicar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Confirmação genérica -->
+  <dialog class="dialogo dialogo-estreito" id="dialogoConfirmar" aria-labelledby="dialogoConfirmarTitulo">
+    <form method="dialog">
+      <h2 id="dialogoConfirmarTitulo" data-titulo></h2>
+      <p class="dialogo-texto" data-texto></p>
+      <div class="dialogo-acoes">
+        <button value="nao" class="botao botao-secundario" formnovalidate>Cancelar</button>
+        <button value="sim" class="botao botao-principal" data-acao></button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Pergunta com texto -->
+  <dialog class="dialogo dialogo-estreito" id="dialogoPerguntar" aria-labelledby="dialogoPerguntarTitulo">
+    <form method="dialog">
+      <h2 id="dialogoPerguntarTitulo" data-titulo></h2>
+      <p class="dialogo-texto" data-texto></p>
+      <div class="campo">
+        <label class="rotulo" for="dialogoPerguntarCampo" data-rotulo></label>
+        <input id="dialogoPerguntarCampo" data-campo>
+      </div>
+      <div class="dialogo-acoes">
+        <button value="nao" class="botao botao-secundario" formnovalidate>Cancelar</button>
+        <button value="sim" class="botao botao-principal" data-acao></button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Histórico de conversas do Assistente IA -->
+  <dialog class="dialogo dialogo-estreito" id="dialogoHistoricoIA" aria-labelledby="historicoIATitulo">
+    <div id="historicoIAConteudo"></div>
+  </dialog>
+
+  <!-- Assistente de visual -->
+  <dialog class="dialogo assistente" id="assistente" aria-labelledby="assistenteTitulo">
+    <button type="button" class="botao-icone-simples assistente-fechar" id="assistenteFechar" aria-label="Fechar" title="Fechar"><span data-icone="fechar"></span></button>
+    <div class="assistente-grade">
+      <nav class="assistente-passos" aria-label="Etapas do assistente">
+        <img class="assistente-logo" src="/marca/logo-branca.svg" alt="Netflex">
+        <ol></ol>
+      </nav>
+      <div class="assistente-corpo"></div>
+      <footer class="assistente-rodape">
+        <button type="button" class="link" id="assistentePular">Usar o recomendado e pular</button>
+        <div class="assistente-rodape-acoes">
+          <button type="button" class="botao botao-secundario" id="assistenteVoltar" hidden>Voltar</button>
+          <button type="button" class="botao botao-principal" id="assistenteAvancar">Começar</button>
+        </div>
+      </footer>
+    </div>
+  </dialog>
+
+  <!-- Entrada -->
+  <div class="entrada" id="entrada" hidden>
+    <div class="acesso" id="acesso">
+      <div class="acesso-lado">
+        <form class="acesso-vista" id="formEntrada" data-vista="entrar">
+          <h1 class="acesso-titulo">Entrar</h1>
+          <p class="acesso-texto">Use o e-mail e a senha que o administrador da Central criou para você.</p>
+          <label class="visualmente-oculto" for="email">E-mail</label>
+          <div class="acesso-campo">
+            <svg class="acesso-campo-icone" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m4.5 7 7.5 6 7.5-6"/></svg>
+            <input type="email" id="email" placeholder="E-mail" autocomplete="username" required>
+          </div>
+          <label class="visualmente-oculto" for="senha">Senha</label>
+          <div class="acesso-campo">
+            <svg class="acesso-campo-icone" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><path d="M12 14.5v2"/></svg>
+            <input type="password" id="senha" placeholder="Senha" autocomplete="current-password" required>
+            <button type="button" class="acesso-olho" id="mostrarSenha" aria-label="Mostrar senha" aria-pressed="false">
+              <svg class="olho-aberto" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg class="olho-fechado" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16"/><path d="M9.9 5.8A9.6 9.6 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a17 17 0 0 1-2.6 3.4M6.3 7.4C3.9 9.1 2.5 12 2.5 12S6 18.5 12 18.5a9 9 0 0 0 4.2-1"/></svg>
+            </button>
+          </div>
+          <p class="erro" id="erroEntrada" role="alert"></p>
+          <button class="botao botao-principal acesso-botao" type="submit">Entrar</button>
+        </form>
+
+        <form class="acesso-vista" id="formCodigo" data-vista="codigo" hidden>
+          <h1 class="acesso-titulo" tabindex="-1">Confira seu e-mail</h1>
+          <p class="acesso-texto">Mandamos um código de 6 números para <strong id="codigoEmail"></strong>. Ele vale por 10 minutos e entra sozinho quando você terminar de digitar.</p>
+          <div class="acesso-codigo" id="campoCodigo"></div>
+          <label class="lembrar-aparelho">
+            <input type="checkbox" id="lembrarAparelho" checked>
+            <span>Lembrar este aparelho por 30 dias<small>Aqui, a Central não pede o código de novo. Desmarque em computador compartilhado.</small></span>
+          </label>
+          <p class="erro" id="erroCodigo" role="alert"></p>
+          <button type="button" class="link" id="reenviarCodigo">Mandar outro código</button>
+          <button type="button" class="link" data-voltar-entrar>Entrar com outra conta</button>
+        </form>
+
+        <form class="acesso-vista" id="formNovaSenha" data-vista="nova-senha" hidden>
+          <h1 class="acesso-titulo" tabindex="-1">Crie sua senha</h1>
+          <p class="acesso-texto">A senha que você recebeu é temporária. Crie uma só sua: pelo menos 10 caracteres, com letras e números.</p>
+          <label class="visualmente-oculto" for="novaSenha">Nova senha</label>
+          <div class="acesso-campo">
+            <input type="password" id="novaSenha" placeholder="Nova senha" autocomplete="new-password" minlength="10" required>
+          </div>
+          <label class="visualmente-oculto" for="novaSenha2">Repita a nova senha</label>
+          <div class="acesso-campo">
+            <input type="password" id="novaSenha2" placeholder="Repita a nova senha" autocomplete="new-password" minlength="10" required>
+          </div>
+          <p class="erro" id="erroNovaSenha" role="alert"></p>
+          <button class="botao botao-principal acesso-botao" type="submit">Salvar e entrar</button>
+        </form>
+
+        <section class="acesso-vista" id="vistaAjuda" aria-labelledby="ajudaTitulo" inert>
+          <h2 class="acesso-titulo" id="ajudaTitulo" tabindex="-1">Como conseguir acesso</h2>
+          <ul class="acesso-lista">
+            <li>Cada pessoa tem o próprio login. Peça a um administrador da Central para criar o seu.</li>
+            <li>Você recebe uma senha temporária e cria a sua no primeiro acesso.</li>
+            <li>Tudo o que é feito na Central fica registrado com o nome de quem fez.</li>
+          </ul>
+        </section>
+      </div>
+
+      <div class="acesso-circulo" aria-hidden="true"></div>
+
+      <div class="acesso-painel acesso-painel-inicio" id="painelEntrar">
+        <img class="acesso-logo" src="/marca/logo-branca.svg" alt="Netflex">
+        <h2>Primeiro acesso?</h2>
+        <p>Veja como conseguir o seu login na Central de comunicados.</p>
+        <button type="button" class="botao botao-contorno" id="irAjuda">Como conseguir acesso</button>
+      </div>
+
+      <div class="acesso-painel acesso-painel-fim" id="painelAjuda" inert>
+        <img class="acesso-logo" src="/marca/logo-branca.svg" alt="Netflex">
+        <h2>Já tem acesso?</h2>
+        <p>Entre para montar o próximo comunicado.</p>
+        <button type="button" class="botao botao-contorno" id="irEntrar">Entrar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="notificacao" id="notificacao" role="status" aria-live="polite" data-visivel="false"></div>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "Central de comunicados · Netflex",
+  "short_name": "Central Netflex",
+  "description": "Comunicados, artes e agenda do Instagram da Netflex.",
+  "lang": "pt-BR",
+  "start_url": "/#inicio",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0F2351",
+  "theme_color": "#0F2351",
+  "icons": [
+    { "src": "/marca/icone-app-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/marca/icone-app-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

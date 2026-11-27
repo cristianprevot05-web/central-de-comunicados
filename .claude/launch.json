@@ -1,0 +1,7 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "comunicados", "runtimeExecutable": "node", "runtimeArgs": ["server.js"], "port": 3000 },
+    { "name": "central-teste", "runtimeExecutable": "python", "runtimeArgs": ["-m", "http.server", "3001", "--bind", "127.0.0.1", "--directory", "C:/Users/crist/AppData/Local/Temp/claude/C--Users-crist-Documents-central-comunicados-netflex/a5a34fd6-38c8-4268-88d3-d760ecae97d7/scratchpad/mock/site"], "port": 3001 }
+  ]
+}

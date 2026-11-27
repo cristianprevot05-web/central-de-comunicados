@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-09-19T10:45:00Z",
+  "title": "Design System: Central de Comunicados Netflex",
+  "extensions": {
+    "colorMeta": {
+      "marinho-rede": { "role": "primary", "displayName": "Marinho da Rede", "canonical": "#0F2351", "tonalRamp": ["#030710", "#060E20", "#091632", "#0C1D42", "#0F2351", "#63708E", "#A4ABBD", "#DBDEE5"] },
+      "azul-sinal": { "role": "secondary", "displayName": "Azul Sinal", "canonical": "#2B3DBC", "tonalRamp": ["#090C26", "#11184B", "#1B2675", "#23329A", "#2B3DBC", "#7581D3", "#AEB5E6", "#DFE2F5"] },
+      "laranja-fibra": { "role": "tertiary", "displayName": "Laranja Fibra", "canonical": "#F46414", "tonalRamp": ["#311404", "#622808", "#973E0C", "#C85210", "#F46414", "#F89A66", "#FBC4A6", "#FDE8DC"] },
+      "papel": { "role": "neutral", "displayName": "Papel", "canonical": "#EEF0F5" },
+      "superficie": { "role": "neutral", "displayName": "Superfície", "canonical": "#FFFFFF" },
+      "tinta-2": { "role": "neutral", "displayName": "Tinta Secundária", "canonical": "#33416A" },
+      "suave": { "role": "neutral", "displayName": "Suave", "canonical": "#5E6A85" },
+      "linha": { "role": "neutral", "displayName": "Linha", "canonical": "#D9DEE8" },
+      "linha-forte": { "role": "neutral", "displayName": "Linha Forte", "canonical": "#B9C1D3" },
+      "erro": { "role": "neutral", "displayName": "Erro", "canonical": "#C8283A" }
+    },
+    "typographyMeta": {
+      "display-comunicado": { "displayName": "Display (arte do post)", "purpose": "Só dentro do canvas do layout Manchete; nunca na UI do app." },
+      "headline": { "displayName": "Headline", "purpose": "Título de página (h1)." },
+      "title": { "displayName": "Title", "purpose": "Título de seção dentro de cartão ou diálogo." },
+      "body": { "displayName": "Body", "purpose": "Texto corrido padrão." },
+      "label": { "displayName": "Label", "purpose": "Rótulos de campo, botões, navegação." }
+    },
+    "shadows": [
+      { "name": "dialogo", "value": "0 30px 80px -20px rgba(15, 35, 81, 0.5)", "purpose": "Diálogos de confirmação e formulários modais." },
+      { "name": "painel-amplo", "value": "0 40px 100px -30px rgba(15, 35, 81, 0.55)", "purpose": "O assistente de visual, tela cheia." },
+      { "name": "vidro-lateral-recolhida", "value": "inset 0 0 0 1px rgba(15,35,81,.07), inset 0 1px 0 rgba(255,255,255,.9), 0 24px 60px -18px rgba(15,35,81,.22)", "purpose": "Barra lateral em repouso." },
+      { "name": "vidro-lateral-aberta", "value": "inset 0 0 0 1px rgba(15,35,81,.07), inset 0 1px 0 rgba(255,255,255,.9), 0 30px 70px -14px rgba(15,35,81,.32)", "purpose": "Barra lateral flutuando por cima do conteúdo." },
+      { "name": "card-post", "value": "0 1px 2px rgba(15,35,81,.05), 0 18px 40px -24px rgba(15,35,81,.4)", "purpose": "O mock do post do Instagram na prévia." },
+      { "name": "cta-marca", "value": "0 8px 16px -8px rgba(244, 100, 20, 0.8)", "purpose": "O ícone do botão 'Novo comunicado', o único CTA em laranja." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.23, 1, 0.32, 1)", "purpose": "Entradas e transições de estado (padrão do sistema)." },
+      { "name": "ease-in-out", "value": "cubic-bezier(0.77, 0, 0.175, 1)", "purpose": "Movimento na tela (o círculo da tela de login)." },
+      { "name": "ease-drawer", "value": "cubic-bezier(0.32, 0.72, 0, 1)", "purpose": "A gaveta da barra lateral no celular, estilo iOS." },
+      { "name": "dur-toque", "value": "120ms", "purpose": "Feedback de toque (scale 0.97) em botões e itens." },
+      { "name": "dur-cor", "value": "160ms", "purpose": "Transições de cor/borda em hover e foco." },
+      { "name": "dur-entrada", "value": "240ms", "purpose": "Entrada de notificações e elementos novos." },
+      { "name": "dur-dialogo", "value": "260ms", "purpose": "Abertura de diálogos modais." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "900px" },
+      { "name": "lg", "value": "1180px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ação principal de uma tela ou painel (ex.: Revisar e publicar).",
+      "html": "<button class=\"ds-btn-primary\">Revisar e publicar</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 18px; border: 1px solid transparent; border-radius: 10px; background: #0F2351; color: #FFFFFF; font: 700 15px Manrope, sans-serif; white-space: nowrap; cursor: pointer; transition: background-color 160ms ease, transform 120ms cubic-bezier(0.23,1,0.32,1); } .ds-btn-primary:hover { background: #1B3372; } .ds-btn-primary:active { transform: scale(0.97); } .ds-btn-primary:focus-visible { outline: 3px solid #2B3DBC; outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Ação secundária ao lado de uma primária (ex.: Salvar rascunho, Cancelar).",
+      "html": "<button class=\"ds-btn-secondary\">Salvar rascunho</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 18px; border: 1px solid #B9C1D3; border-radius: 10px; background: #FFFFFF; color: #0F2351; font: 700 15px Manrope, sans-serif; white-space: nowrap; cursor: pointer; transition: border-color 160ms ease, transform 120ms cubic-bezier(0.23,1,0.32,1); } .ds-btn-secondary:hover { border-color: #33416A; } .ds-btn-secondary:active { transform: scale(0.97); } .ds-btn-secondary:focus-visible { outline: 3px solid #2B3DBC; outline-offset: 2px; }"
+    },
+    {
+      "name": "Status Pill",
+      "kind": "chip",
+      "refersTo": "status-pill",
+      "description": "Situação de um post (rascunho, aguardando, publicado…), sempre um dos Seis Tons.",
+      "html": "<span class=\"ds-status-pill\">Agendado</span>",
+      "css": ".ds-status-pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 999px; background: #E6EAFC; color: #2B3DBC; font: 800 12px Manrope, sans-serif; line-height: 1.4; } .ds-status-pill::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }"
+    },
+    {
+      "name": "Segmented Control",
+      "kind": "input",
+      "refersTo": "segmented-control",
+      "description": "Escolha entre poucas opções visíveis (assunto, formato, quando publicar).",
+      "html": "<div class=\"ds-segmentado\"><label class=\"ds-segmento ds-segmento-ativo\">Agora</label><label class=\"ds-segmento\">Agendar</label></div>",
+      "css": ".ds-segmentado { display: flex; gap: 4px; padding: 4px; border-radius: 14px; background: #EEF0F5; } .ds-segmento { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 40px; padding: 6px 12px; border-radius: 10px; font: 700 14px Manrope, sans-serif; color: #33416A; cursor: pointer; transition: background-color 160ms ease, color 160ms ease; } .ds-segmento-ativo { background: #FFFFFF; color: #0F2351; box-shadow: 0 1px 2px rgba(15,35,81,.12), 0 4px 10px -4px rgba(15,35,81,.18); }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Campo de texto padrão (título, e-mail, link).",
+      "html": "<input class=\"ds-input\" placeholder=\"Título\">",
+      "css": ".ds-input { width: 100%; min-height: 46px; padding: 11px 14px; border: 1px solid #B9C1D3; border-radius: 10px; background: #FFFFFF; color: #0F2351; font: 500 16px Manrope, sans-serif; transition: border-color 160ms ease, box-shadow 160ms ease; } .ds-input:focus { outline: none; border-color: #2B3DBC; box-shadow: 0 0 0 3px rgba(43,61,188,.3); }"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Contêiner sólido de conteúdo de página (bloco do Início, painel de publicação).",
+      "html": "<div class=\"ds-card\"><h2 class=\"ds-card-title\">Precisa de você</h2><p>Conteúdo do cartão.</p></div>",
+      "css": ".ds-card { display: grid; gap: 16px; padding: 24px; border: 1px solid #D9DEE8; border-radius: 24px; background: #FFFFFF; } .ds-card-title { margin: 0; font: 800 17px Manrope, sans-serif; letter-spacing: -0.01em; color: #0F2351; }"
+    },
+    {
+      "name": "Sidebar Nav Item",
+      "kind": "nav",
+      "refersTo": "sidebar",
+      "description": "Item de navegação da barra lateral: pastilha de ícone + nome, ativo em azul claro.",
+      "html": "<a class=\"ds-nav-item ds-nav-item-ativo\" href=\"#\"><span class=\"ds-nav-icone\">🏠</span><span class=\"ds-nav-texto\">Início</span></a>",
+      "css": ".ds-nav-item { display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 8px; border-radius: 12px; color: #5E6A85; font: 700 15px Manrope, sans-serif; text-decoration: none; transition: color 160ms ease, background-color 160ms ease; } .ds-nav-icone { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; font-size: 18px; } .ds-nav-item-ativo { color: #2B3DBC; background: rgba(43,61,188,0.1); }"
+    },
+    {
+      "name": "Signal Icon",
+      "kind": "custom",
+      "refersTo": "signal-icon",
+      "description": "Componente de assinatura: arcos de sinal (0–4 acesos) usados como idioma de status em ocorrências, não um chip genérico.",
+      "html": "<svg class=\"ds-sinal\" viewBox=\"0 0 64 46\" aria-hidden=\"true\"><g fill=\"none\" stroke-width=\"4.5\" stroke-linecap=\"butt\"><path d=\"M18 33 A16 16 0 0 1 46 33\" stroke=\"#F46414\"/><path d=\"M24 30 A9 9 0 0 1 40 30\" stroke=\"#F46414\"/><path d=\"M11 37 A23 23 0 0 1 53 37\" stroke=\"rgba(15,35,81,0.14)\"/></g><circle cx=\"32\" cy=\"40\" r=\"4.5\" fill=\"#F46414\"/></svg>",
+      "css": ".ds-sinal { width: 40px; height: auto; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "O Sinal Sempre Ligado",
+    "overview": "A Central é uma ferramenta de bastidor para uma equipe pequena que, em algum momento do dia, vai estar escrevendo um comunicado de queda de rede com o telefone tocando. A identidade parte de um único objeto que o produto já possui e mais nenhum painel genérico tem: o ícone de sinal, os quatro arcos que sobem conforme a rede melhora. Onde um SaaS qualquer usaria um ponto colorido para 'status', a Central usa o sinal — porque o vocabulário do produto é literalmente sobre a saúde da conexão, e a interface deveria falar a mesma língua do problema que resolve. A personalidade é calma sob pressão: sóbria e direta, para que a informação da ocorrência fale mais alto que qualquer enfeite. O marinho é a tinta de tudo; o azul aparece só onde há ação e foco; o laranja da marca é reservado — aparece pouco, e por isso quando aparece significa 'isto importa agora'.",
+    "keyCharacteristics": [
+      "Um único acento de marca (laranja) usado com extrema raridade, nunca como cor de fundo de área grande.",
+      "O ícone de sinal (arcos 0–4) como vocabulário de status, não decoração.",
+      "Vidro claro flutuante na navegação; cartões sólidos e planos no conteúdo.",
+      "Cantos generosos numa escala fixa (6 a 24px, pílulas em 999px).",
+      "Tipografia única (Manrope) na UI; Anton só dentro da arte do post."
+    ],
+    "rules": [
+      { "name": "A Regra do Sinal", "body": "Qualquer lugar que precise comunicar 'qual é a situação' usa o mesmo ícone de arcos do produto antes de recorrer a uma cor genérica de status.", "section": "colors" },
+      { "name": "A Regra da Voz Única", "body": "O laranja aparece em no máximo um ou dois elementos por tela.", "section": "colors" },
+      { "name": "A Regra dos Seis Tons", "body": "Todo estado de post ou aviso usa exatamente um dos seis pares fundo/texto definidos, nunca uma cor inventada na hora.", "section": "colors" },
+      { "name": "A Regra do Asterisco Visível", "body": "No editor, negrito é digitado entre **dois asteriscos**, do jeito que sai no modelo oficial — sem WYSIWYG, de propósito.", "section": "typography" },
+      { "name": "A Regra do Vidro Único", "body": "Só a barra lateral usa backdrop-filter. Nenhum outro elemento simula vidro.", "section": "elevation" },
+      { "name": "A Regra do Nada Reto", "body": "Nenhum elemento interativo tem canto de 0px. Mesmo o menor botão-ícone (36px) tem ao menos 8px de raio.", "section": "shapes" }
+    ],
+    "dos": [
+      "Do usar o ícone de sinal sempre que a interface precisar comunicar a gravidade de uma ocorrência.",
+      "Do manter o laranja em no máximo um ou dois elementos por tela.",
+      "Do usar os Seis Tons de status para qualquer pílula ou faixa de aviso.",
+      "Do manter Manrope como única fonte da UI.",
+      "Do dar cantos arredondados a todo elemento interativo.",
+      "Do tingir toda sombra de marinho, nunca preto puro."
+    ],
+    "donts": [
+      "Don't usar backdrop-filter/vidro fora da barra lateral.",
+      "Don't colocar o laranja como fundo de área grande.",
+      "Don't usar sombra dura ou sem tingimento de marinho.",
+      "Don't deixar um elemento interativo com canto reto (0px).",
+      "Don't trocar o select nativo por um controle segmentado quando há mais de 5 opções."
+    ]
+  }
+}

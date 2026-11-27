@@ -1,0 +1,22 @@
+{
+  "name": "central-de-comunicados",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Painel que monta comunicados com a logo da empresa e publica no Instagram.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "configurar-supabase": "node scripts/configurar-supabase.js",
+    "renovar-token": "node scripts/renovar-token.js",
+    "gerar-chaves-avisos": "node scripts/gerar-chaves-avisos.js",
+    "variaveis-vercel": "node scripts/variaveis-vercel.js"
+  },
+  "engines": {
+    "node": ">=20.12"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.116.0",
+    "web-push": "^3.6.7"
+  }
+}
